@@ -22,6 +22,13 @@ public sealed class Loc : INotifyPropertyChanged
 
     private static readonly Dictionary<string, (string En, string De)> Table = new()
     {
+        ["OfficialName"] = ("Official launcher", "Offizieller Launcher"),
+        ["OfficialAccount"] = ("Sign-in happens in the Minecraft Launcher", "Anmeldung erfolgt im Minecraft Launcher"),
+        ["OfficialReady"] = ("Profile “FROST CLIENT” is ready. Press Play in the Minecraft Launcher.", "Profil „FROST CLIENT“ ist bereit. Im Minecraft Launcher auf Spielen klicken."),
+        ["OfficialOpen"] = ("Profile “FROST CLIENT” is ready. Open the Minecraft Launcher and press Play.", "Profil „FROST CLIENT“ ist bereit. Minecraft Launcher öffnen und auf Spielen klicken."),
+        ["OfficialClose"] = ("Close the Minecraft Launcher completely, then press PLAY again.", "Minecraft Launcher vollständig schließen und erneut auf SPIELEN klicken."),
+        ["OfficialMissing"] = ("Install the official Minecraft Launcher, open it once, close it, then press PLAY again.", "Offiziellen Minecraft Launcher installieren, einmal öffnen, schließen und erneut auf SPIELEN klicken."),
+        ["OfficialUnreadable"] = ("The official launcher's profile file is damaged and was left unchanged:", "Die Profildatei des offiziellen Launchers ist beschädigt und blieb unverändert:"),
         ["Home"] = ("Home", "Start"),
         ["Play"] = ("Play", "Spielen"),
         ["Versions"] = ("Versions", "Versionen"),

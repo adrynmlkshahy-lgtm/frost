@@ -21,7 +21,15 @@ A Minecraft: Java Edition launcher for Windows 10/11 x64 (C#, .NET 10, WPF, CmlL
 The EXE is self-contained, so the PC that runs it needs no .NET install. It is unsigned,
 so SmartScreen may warn on first start.
 
-## Required once: Microsoft sign-in setup
+## Playing before your app ID is approved
+
+While no client ID is set, **PLAY** writes a `FROST CLIENT` profile (version, memory, resolution, game
+directory) into the official Minecraft Launcher and opens it. Sign-in and launch happen there. You need
+that launcher installed, opened at least once, closed when you press PLAY, and an account that owns the game.
+The previous profile file is kept as `*.frost-backup`. Fullscreen is not passed on, and Fabric or Forge
+profiles installed only in the FROST game directory are not visible to the official launcher.
+
+## For direct launch: Microsoft sign-in setup
 
 Third-party launchers need their own app ID, approved by Mojang.
 

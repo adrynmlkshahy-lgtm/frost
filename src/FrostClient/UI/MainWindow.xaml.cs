@@ -117,6 +117,13 @@ public partial class MainWindow : Window, IBackdropHost
         var free = _work == null && !_gameRunning;
         PlayHome.IsEnabled = PlayButton2.IsEnabled = free && _settings.Version != null;
         SignButton.IsEnabled = free;
+        SignButton.Visibility = UsesOfficialLauncher ? Visibility.Collapsed : Visibility.Visible;
+        if (UsesOfficialLauncher)
+        {
+            AccountName.Text = Loc.T("OfficialName");
+            AccountLine.Text = Loc.T("OfficialAccount");
+            AvatarInitial.Text = "M";
+        }
     }
 
     private void SetStatus(string key)
@@ -283,6 +290,11 @@ public partial class MainWindow : Window, IBackdropHost
     private async void PlayClick(object sender, RoutedEventArgs e)
     {
         if (_work != null || _gameRunning || _settings.Version is not { } version) return;
+        if (UsesOfficialLauncher)
+        {
+            HandOff(version);
+            return;
+        }
         if (_account == null)
         {
             SignClick(sender, e);
@@ -328,6 +340,24 @@ public partial class MainWindow : Window, IBackdropHost
         }
 
         if (_gameRunning && process != null) await WatchAsync(process);
+    }
+
+    private bool UsesOfficialLauncher => _settings.EffectiveClientId.Length == 0;
+
+    // We cannot see what the official launcher does next, so never report the game as running.
+    private void HandOff(string version)
+    {
+        try
+        {
+            if (OfficialLauncher.IsRunning())
+            {
+                ShowActivity(false, Loc.T("OfficialClose"));
+                return;
+            }
+            OfficialLauncher.WriteProfile(_settings, version);
+            ShowActivity(false, Loc.T(OfficialLauncher.TryOpen() ? "OfficialReady" : "OfficialOpen"));
+        }
+        catch (Exception ex) { Fail(ex); }
     }
 
     private async Task WatchAsync(Process process)
